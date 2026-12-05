@@ -72,6 +72,10 @@ ignore = [
     # the tests are run with unittest and not with pytest
     "PT009",
     "PT027",
+    # a TODO is allowed to stay and needs neither author nor issue link
+    "FIX002",
+    "TD002",
+    "TD003",
 ]
 
 [tool.ruff.lint.flake8-copyright]
