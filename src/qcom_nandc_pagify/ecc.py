@@ -48,6 +48,10 @@ class EccBch(EccMeta):
 
 
 class EccRs(EccMeta):
+    __BYTE_BITS = 8
+    __SYMBOL_BITS = 10
+    __DATA_SYMBOLS = 1015
+
     def __init__(self) -> None:
         rs.init_tables(c_exp=10, prim=0x409)
         self.__gen = rs.rs_generator_poly(8, fcr=1)
@@ -64,11 +68,11 @@ class EccRs(EccMeta):
             byte = 0
 
             shift_cur_byte = 2 * relpos
-            if shift_cur_byte != 8:
+            if shift_cur_byte != EccRs.__BYTE_BITS:
                 byte += eccpre[pos] << shift_cur_byte
 
-            shift_last_byte = 10 - 2 * relpos
-            if shift_last_byte != 10:
+            shift_last_byte = EccRs.__SYMBOL_BITS - 2 * relpos
+            if shift_last_byte != EccRs.__SYMBOL_BITS:
                 byte += eccpre[pos - 1] >> shift_last_byte
 
             byte &= 0xFF
@@ -77,13 +81,14 @@ class EccRs(EccMeta):
         return bytes(eccbytes)
 
     def encode(self, data: bytes) -> bytes:
-        if len(data) > 1015:
-            msg = "ECC data larger than 1015 bytes"
+        if len(data) > self.__DATA_SYMBOLS:
+            msg = f"ECC data larger than {self.__DATA_SYMBOLS} bytes"
             raise ValueError(msg)
 
-        padded_data = b"\x00" * (1015 - len(data)) + data
+        padded_data = b"\x00" * (self.__DATA_SYMBOLS - len(data)) + data
         array_data = [int(x) for x in padded_data]
-        eccpre = rs.rs_encode_msg(array_data, 8, gen=self.__gen)[1015:]
+        encoded = rs.rs_encode_msg(array_data, 8, gen=self.__gen)
+        eccpre = encoded[self.__DATA_SYMBOLS :]
 
         return self.__10bit_ecc_to_bytes(eccpre)
 
