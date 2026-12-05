@@ -51,6 +51,10 @@ class Chunk:
         self.__bbm_pos = page_size % self.size
 
     def program(self, data: bytes) -> bytes:
+        """Build the chunk for data and return it.
+
+        Data shorter than data_size is padded with 0xff.
+        """
         # read a full data portion and add necessary padding
         if len(data) < self.__data_size:
             needed_padding = self.__data_size - len(data)
@@ -75,16 +79,20 @@ class Chunk:
 
     @property
     def data(self) -> bytes:
+        """Chunk created by the last program()."""
         return self.__data
 
     @property
     def size(self) -> int:
+        """Size of a chunk in bytes (data + OOB)."""
         return self.__data_size + self.__oob_per_chunk
 
     @property
     def data_size(self) -> int:
+        """Number of data bytes stored in a chunk."""
         return self.__data_size
 
     @property
     def oob_size(self) -> int:
+        """Number of OOB bytes used by a chunk."""
         return self.__oob_per_chunk

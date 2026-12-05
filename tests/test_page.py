@@ -28,6 +28,7 @@ class ConfigTestCase(TestCase):
     """Convert pages with different NAND and ECC configurations."""
 
     def test_page(self) -> None:
+        """Compare the converted pages with the reference images."""
         configs = [
             # RS, 2k+64
             TestConfig(
@@ -650,6 +651,7 @@ class ConfigTestCase(TestCase):
                 self.assertEqual(page.data, output_data)
 
     def test_page_raise(self) -> None:
+        """Reject ECC methods which don't fit in the OOB area."""
         configs = [
             TestConfig(
                 raw="",

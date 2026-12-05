@@ -55,6 +55,10 @@ class Page:
             raise ValueError(msg)
 
     def program(self, data: bytes) -> bytes:
+        """Build the page (data + OOB) for data and return it.
+
+        Data shorter than the page size is padded with 0x00.
+        """
         if len(data) < self.__page_size:
             needed_padding = self.__page_size - len(data)
             data += b"\x00" * needed_padding
@@ -83,4 +87,5 @@ class Page:
 
     @property
     def data(self) -> bytes:
+        """Page created by the last program()."""
         return self.__data

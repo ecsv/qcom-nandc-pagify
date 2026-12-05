@@ -47,10 +47,12 @@ class EccBch(EccMeta):
         self.__bch = bchlib.BCH(bits, prim_poly=8219)
 
     def encode(self, data: bytes) -> bytes:
+        """Calculate the BCH ECC bytes for data."""
         return self.__bch.encode(data)
 
     @property
     def size(self) -> int:
+        """Number of ECC bytes per chunk."""
         return math.ceil(self.__bits * 13 / 8)
 
 
@@ -90,6 +92,7 @@ class EccRs(EccMeta):
         return bytes(eccbytes)
 
     def encode(self, data: bytes) -> bytes:
+        """Calculate the Reed-Solomon ECC bytes for data."""
         if len(data) > self.__DATA_SYMBOLS:
             msg = f"ECC data larger than {self.__DATA_SYMBOLS} bytes"
             raise ValueError(msg)
@@ -103,4 +106,5 @@ class EccRs(EccMeta):
 
     @property
     def size(self) -> int:
+        """Number of ECC bytes per chunk."""
         return 10
