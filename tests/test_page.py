@@ -2,9 +2,12 @@
 # SPDX-FileCopyrightText: Sven Eckelmann <sven@narfation.org>
 
 from dataclasses import dataclass
+from pathlib import Path
 from unittest import TestCase
 
 from src.qcom_nandc_pagify import EccType, Page
+
+RESOURCES = Path("tests/resources")
 
 
 @dataclass
@@ -625,12 +628,10 @@ class ConfigTestCase(TestCase):
         for config in configs:
             with self.subTest(f"Testing {config}"):
                 fname = f"in-{config.page_size}-{config.raw}.bin"
-                with open(f"tests/resources/{fname}", "rb") as in_file:
-                    input_data = in_file.read()
+                input_data = (RESOURCES / fname).read_bytes()
 
                 fname = f"out-{config.page_size}-{config.page}-{config.oob_size}oob.bin"
-                with open(f"tests/resources/{fname}", "rb") as out_file:
-                    output_data = out_file.read()
+                output_data = (RESOURCES / fname).read_bytes()
 
                 page = Page(
                     page_size=config.page_size,
