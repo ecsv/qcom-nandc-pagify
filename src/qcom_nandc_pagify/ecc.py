@@ -6,7 +6,6 @@ from __future__ import annotations
 import math
 from abc import ABCMeta, abstractmethod
 from enum import Enum
-from typing import List
 
 import bchlib
 import reedsolo as rs
@@ -59,7 +58,7 @@ class EccRs(EccMeta):
         self.__gen = rs.rs_generator_poly(8, fcr=1)
 
     @staticmethod
-    def __10bit_ecc_to_bytes(eccpre: List[int]) -> bytes:
+    def __10bit_ecc_to_bytes(eccpre: list[int]) -> bytes:
         eccbytes = []
         pos = 0
         for i in range(10):

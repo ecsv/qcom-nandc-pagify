@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 import argparse
-from typing import List, Optional
+from typing import Optional
 
 from . import EccType, Page
 
@@ -79,7 +79,7 @@ def parser() -> argparse.ArgumentParser:
     return parser_def
 
 
-def main(args: Optional[List[str]] = None) -> None:
+def main(args: Optional[list[str]] = None) -> None:
     main_parser = parser()
     parsed_args = main_parser.parse_args(args)
 
