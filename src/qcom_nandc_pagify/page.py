@@ -26,6 +26,11 @@ class Page:
         widebus: bool = False,
         ecc: EccType = EccType.BCH4,
     ) -> None:
+        """Select the page layout.
+
+        Raises ValueError when the chunks with the selected ECC don't fit in
+        page_size + oob_size.
+        """
         self.__page_size = page_size
         self.__oob_size = oob_size
         self.__widebus = widebus

@@ -23,6 +23,11 @@ class Chunk:
         page_size: int = 2048,
         widebus: bool = False,
     ) -> None:
+        """Select the chunk layout.
+
+        ecc_codec calculates the ECC bytes and must match ecc. page_size and
+        widebus define the position and size of the bad block marker.
+        """
         self.__ecc = ecc
         self.__ecc_codec = ecc_codec
         self.__widebus = widebus

@@ -43,6 +43,7 @@ class EccBch(EccMeta):
     """BCH ECC as calculated by the NAND controller."""
 
     def __init__(self, bits: int = 4) -> None:
+        """Prepare a BCH codec which corrects up to bits bit errors."""
         self.__bits = bits
         self.__bch = bchlib.BCH(bits, prim_poly=8219)
 
@@ -64,6 +65,7 @@ class EccRs(EccMeta):
     __DATA_SYMBOLS = 1015
 
     def __init__(self) -> None:
+        """Prepare a Reed-Solomon codec with 10 bit symbols."""
         rs.init_tables(c_exp=10, prim=0x409)
         self.__gen = rs.rs_generator_poly(8, fcr=1)
 
