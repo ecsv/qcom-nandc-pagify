@@ -57,7 +57,13 @@ ignore = [
     "B011",
     # Leave it to the formatter to split long lines and
     # the judgement of all of us.
-    "E501"
+    "E501",
+    # conflicts with the formatter
+    "COM812",
+    # conflicts with D211
+    "D203",
+    # conflicts with D212
+    "D213",
 ]
 
 [tool.ruff.format]
