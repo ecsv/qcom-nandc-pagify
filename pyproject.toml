@@ -3,11 +3,40 @@
 
 [build-system]
 requires = [
-    "setuptools>=42",
-    "wheel",
+    "setuptools>=77",
     "setuptools_scm[toml]>=3.4"
 ]
 build-backend = "setuptools.build_meta"
+
+[project]
+name = "qcom-nandc-pagify"
+dynamic = ["version"]
+description = "Raw Image to Qualcomm NAND controller image converter"
+readme = "README.rst"
+license = "MIT"
+authors = [
+    { name = "Sven Eckelmann", email = "sven@narfation.org" },
+]
+requires-python = ">=3.5"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "bchlib >= 1",
+    "reedsolo >= 1",
+]
+
+[project.urls]
+Homepage = "https://github.com/ecsv/qcom-nandc-pagify"
+"Bug Tracker" = "https://github.com/ecsv/qcom-nandc-pagify/issues"
+
+[project.scripts]
+qcom-nandc-pagify = "qcom_nandc_pagify._main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
 [tool.setuptools_scm]
 
 [tool.ruff]
