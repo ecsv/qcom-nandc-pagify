@@ -34,7 +34,8 @@ class Page:
         elif self.__ecc == EccType.BCH8:
             self.__ecc_codec = EccBch(8)
         else:
-            raise ValueError("ecc invalid")
+            msg = "ecc invalid"
+            raise ValueError(msg)
 
         self.__chunk = Chunk(
             self.__ecc_codec,
@@ -46,7 +47,8 @@ class Page:
         no_chunks = math.ceil(self.__page_size / self.__chunk.data_size)
         required_size = no_chunks * self.__chunk.size
         if required_size > self.__page_size + self.__oob_size:
-            raise ValueError("ECC needs more than available OOB size")
+            msg = "ECC needs more than available OOB size"
+            raise ValueError(msg)
 
     def program(self, data: bytes) -> bytes:
         if len(data) < self.__page_size:

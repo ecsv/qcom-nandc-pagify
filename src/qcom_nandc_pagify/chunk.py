@@ -41,7 +41,8 @@ class Chunk:
             self.__data_size = 516
             self.__oob_per_chunk = 16
         else:
-            raise ValueError("ecc invalid")
+            msg = "ecc invalid"
+            raise ValueError(msg)
 
         self.__bbm_pos = page_size % self.size
 

@@ -78,7 +78,8 @@ class EccRs(EccMeta):
 
     def encode(self, data: bytes) -> bytes:
         if len(data) > 1015:
-            raise ValueError("ECC data larger than 1015 bytes")
+            msg = "ECC data larger than 1015 bytes"
+            raise ValueError(msg)
 
         padded_data = b"\x00" * (1015 - len(data)) + data
         array_data = [int(x) for x in padded_data]

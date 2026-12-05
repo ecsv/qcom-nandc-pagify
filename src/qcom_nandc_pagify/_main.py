@@ -27,7 +27,8 @@ def positive_int_type(intstr: str) -> int:
     intval = int(intstr)
 
     if intval <= 0:
-        raise argparse.ArgumentTypeError("Must be larger than 0")
+        msg = "Must be larger than 0"
+        raise argparse.ArgumentTypeError(msg)
 
     return intval
 
