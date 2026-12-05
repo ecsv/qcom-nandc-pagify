@@ -20,7 +20,8 @@ def ecc_type(astring: str) -> EccType:
     if astring == "bch8":
         return EccType.BCH8
 
-    raise argparse.ArgumentTypeError(f"Unknown type {astring}")
+    msg = f"Unknown type {astring}"
+    raise argparse.ArgumentTypeError(msg)
 
 
 def positive_int_type(intstr: str) -> int:
