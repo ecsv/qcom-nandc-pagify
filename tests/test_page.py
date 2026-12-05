@@ -18,7 +18,7 @@ class TestConfig:
 
 
 class ConfigTestCase(TestCase):
-    def test_page(self):
+    def test_page(self) -> None:
         configs = [
             # RS, 2k+64
             TestConfig(
@@ -642,7 +642,7 @@ class ConfigTestCase(TestCase):
 
                 self.assertEqual(page.data, output_data)
 
-    def test_page_raise(self):
+    def test_page_raise(self) -> None:
         configs = [
             TestConfig(
                 raw="",
