@@ -1,0 +1,10 @@
+version = 1
+SPDX-PackageName = "qcom-nandc-pagify"
+SPDX-PackageSupplier = "Sven Eckelmann <sven@narfation.org>"
+SPDX-PackageDownloadLocation = "https://github.com/ecsv/qcom-nandc-pagify"
+
+[[annotations]]
+path = "tests/resources/**.bin"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "Sven Eckelmann <sven@narfation.org>"
+SPDX-License-Identifier = "CC0-1.0"
