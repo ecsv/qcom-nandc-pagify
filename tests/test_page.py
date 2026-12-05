@@ -14,7 +14,7 @@ class TestConfig:
     page_size: int
     oob_size: int
     ecc: EccType = EccType.BCH4
-    widebus: bool = False  # TODO
+    widebus: bool = False  # TODO: add widebus test data
 
 
 class ConfigTestCase(TestCase):
