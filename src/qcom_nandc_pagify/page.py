@@ -20,7 +20,7 @@ class Page:
         page_size: int = 2048,
         oob_size: int = 64,
         widebus: bool = False,
-        ecc=EccType.BCH4,
+        ecc: EccType = EccType.BCH4,
     ) -> None:
         self.__page_size = page_size
         self.__oob_size = oob_size
@@ -59,7 +59,7 @@ class Page:
 
         return self.__data
 
-    def __prepare_qca_page(self, data) -> bytes:
+    def __prepare_qca_page(self, data: bytes) -> bytes:
         page_parts = []
 
         # split data in smaller portions and convert it to chunks

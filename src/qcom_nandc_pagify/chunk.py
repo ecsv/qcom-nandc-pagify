@@ -15,7 +15,7 @@ class Chunk:
     def __init__(
         self,
         ecc_codec: EccMeta,
-        ecc=EccType.BCH4,
+        ecc: EccType = EccType.BCH4,
         page_size: int = 2048,
         widebus: bool = False,
     ) -> None:
