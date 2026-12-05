@@ -11,6 +11,8 @@ __all__ = [
 
 
 class Chunk:
+    """Part of a page with data, bad block marker, ECC and padding."""
+
     __data = None  # type: bytes
     __ecc_codec = None  # type: EccMeta
 

@@ -14,6 +14,8 @@ RESOURCES = Path("tests/resources")
 
 @dataclass
 class TestConfig:
+    """Parameters of a page and the names of its test images."""
+
     raw: str
     page: str
     page_size: int
@@ -23,6 +25,8 @@ class TestConfig:
 
 
 class ConfigTestCase(TestCase):
+    """Convert pages with different NAND and ECC configurations."""
+
     def test_page(self) -> None:
         configs = [
             # RS, 2k+64

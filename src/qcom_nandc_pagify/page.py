@@ -14,6 +14,8 @@ __all__ = [
 
 
 class Page:
+    """NAND page which is split in chunks with their own ECC."""
+
     __data = None  # type: bytes
     __ecc_codec = None  # type: EccMeta
 

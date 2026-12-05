@@ -20,6 +20,8 @@ __all__ = [
 
 
 class EccType(Enum):
+    """ECC methods of the NAND controller."""
+
     RS = 1
     RS_SBL = 2
     BCH4 = 3
@@ -38,6 +40,8 @@ class EccMeta(metaclass=ABCMeta):
 
 
 class EccBch(EccMeta):
+    """BCH ECC as calculated by the NAND controller."""
+
     def __init__(self, bits: int = 4) -> None:
         self.__bits = bits
         self.__bch = bchlib.BCH(bits, prim_poly=8219)
@@ -51,6 +55,8 @@ class EccBch(EccMeta):
 
 
 class EccRs(EccMeta):
+    """Reed-Solomon ECC as calculated by the NAND controller."""
+
     __BYTE_BITS = 8
     __SYMBOL_BITS = 10
     __DATA_SYMBOLS = 1015
