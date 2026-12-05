@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: Sven Eckelmann <sven@narfation.org>
 
+from __future__ import annotations
+
 import math
 from abc import ABCMeta, abstractmethod
 from enum import Enum
