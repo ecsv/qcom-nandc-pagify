@@ -17,7 +17,7 @@ license = "MIT"
 authors = [
     { name = "Sven Eckelmann", email = "sven@narfation.org" },
 ]
-requires-python = ">=3.7"
+requires-python = ">=3.11"
 classifiers = [
     "Programming Language :: Python :: 3",
     "Operating System :: OS Independent",
@@ -41,7 +41,7 @@ where = ["src"]
 
 [tool.ruff]
 line-length = 79
-target-version = "py37"
+target-version = "py311"
 extend-exclude = [
     "src/qcom_nandc_pagify/__init__.py",
 ]
