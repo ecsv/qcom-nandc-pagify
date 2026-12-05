@@ -69,6 +69,9 @@ ignore = [
     # widebus as keyword-only argument would break the API
     "FBT001",
     "FBT002",
+    # the tests are run with unittest and not with pytest
+    "PT009",
+    "PT027",
 ]
 
 [tool.ruff.lint.flake8-copyright]
