@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: Sven Eckelmann <sven@narfation.org>
 
+"""NAND page (data + OOB) in the qcom,nandc format."""
+
 import math
 
 from .chunk import Chunk

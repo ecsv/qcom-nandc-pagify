@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: Sven Eckelmann <sven@narfation.org>
 
+"""ECC codecs of the qcom,nandc page format."""
+
 from __future__ import annotations
 
 import math

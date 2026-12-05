@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: Sven Eckelmann <sven@narfation.org>
 
+"""Chunk (codeword) of a page in the qcom,nandc format."""
+
 from .ecc import EccMeta, EccType
 
 __all__ = [

@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: MIT
 # SPDX-FileCopyrightText: Sven Eckelmann <sven@narfation.org>
 
+"""Tests for the conversion of raw pages."""
+
 from dataclasses import dataclass
 from pathlib import Path
 from unittest import TestCase
