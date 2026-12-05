@@ -27,7 +27,7 @@ class Page:
         self.__widebus = widebus
         self.__ecc = ecc
 
-        if self.__ecc == EccType.RS or self.__ecc == EccType.RS_SBL:
+        if self.__ecc in (EccType.RS, EccType.RS_SBL):
             self.__ecc_codec = EccRs()
         elif self.__ecc == EccType.BCH4:
             self.__ecc_codec = EccBch(4)
