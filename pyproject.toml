@@ -64,6 +64,8 @@ ignore = [
     "D203",
     # conflicts with D212
     "D213",
+    # a dedicated exception class per message is overkill
+    "TRY003",
 ]
 
 [tool.ruff.lint.flake8-copyright]
